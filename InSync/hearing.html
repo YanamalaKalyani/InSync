@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hearing Options</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Accessibility for Hearing</h1>
+    <p>Click below to convert speech into text:</p>
+    <div class="button-group">
+      <button onclick="startListening()">🎤 Speech to Text</button>
+    </div>
+    <p id="output" style="margin-top:20px; font-weight:bold;"></p>
+    <br>
+    <button class="back" onclick="location.href='index.html'">⬅️ Back</button>
+  </div>
+
+  <script>
+    function startListening() {
+      const output = document.getElementById("output");
+
+      if (!('webkitSpeechRecognition' in window)) {
+        alert("Speech Recognition is not supported in this browser. Try Chrome.");
+        return;
+      }
+
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.interimResults = true;
+      recognition.continuous = false;
+
+      recognition.onresult = function(event) {
+        let transcript = "";
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          transcript += event.results[i][0].transcript;
+        }
+        output.textContent = "You said: " + transcript;
+      };
+
+      recognition.start();
+    }
+  </script>
+</body>
+</html>
